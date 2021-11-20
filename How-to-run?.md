@@ -61,30 +61,46 @@ mongosh
 ### 10. [Install Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
 - [Stop using sudo in docker](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
 ### 11. Run OSRM server
-a. Download http://download.geofabrik.de/
-i. wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
-b. PLACE=<name_of_the_file> 
-c. docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/"${PLACE}".osm.pbf
-d. docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-partition /data/"${PLACE}".osrm
-e. docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-customize /data/"${PLACE}".osrm
-f. docker run -t -i -p 5000:5000 -v "${PWD}:/data" osrm/osrm-backend osrm-routed --algorithm mld /data/"${PLACE}".osrm
-12. Install unzip
-a. sudo apt install unzip
-13. Download gtfs file
-a. OpenMobilityData - Public transit feeds from around the world
+#### [First download data](Download http://download.geofabrik.de/)
+##### Example for berlin
+```
+wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
+```
+##### Run Server
+```
+PLACE=berlin-latest
+docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/"${PLACE}".osm.pbf
+docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-partition /data/"${PLACE}".osrm
+docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-customize /data/"${PLACE}".osrm
+docker run -t -i -p 5000:5000 -v "${PWD}:/data" osrm/osrm-backend osrm-routed --algorithm mld /data/"${PLACE}".osrm
+```
+### 12. [Download gtfs file](https://transitfeeds.com/)
 
+### 13. Connect Jupyter 
+```
+jupyter notebook --ip 0.0.0.0
+```
+### or 
+```
+python3 -m notebook --ip 0.0.0.0
+```
 
-14. Conectar Jupyter 
-a. jupyter notebook --ip 0.0.0.0
-b. python3 -m notebook --ip 0.0.0.0
-
-• Cambiar de tamaño la maquina virtual
-sudo /Applications/Docker.app/Contents/MacOS/qcow-tool resize --size=$(( 12 * 1024 * 1024 * 1024 )) "/var/root/Library/Application Support/multipassd/vault/instances/maquina-virtual/ubuntu-20.04-server-cloudimg-amd64.img"
-• Cambiar Memoria ram y CPUS
-o # stop multipassd
-o sudo launchctl unload /Library/LaunchDaemons/com.canonical.multipassd.plist
-o # edit /var/root/Library/Application\ Support/multipassd/multipassd-vm-instances.json
-o # you'll need sudo for that (convert Bytes to GB)
-o # start multipassd again
-o sudo launchctl load /Library/LaunchDaemons/com.canonical.multipassd.plist
-
+## Extras
+### - Change hard drive space for VM
+#### To 12 GB
+```
+sudo /Applications/Docker.app/Contents/MacOS/qcow-tool resize --size=$(( 12 * 1024 * 1024 * 1024 )) "/var/root/Library/Application\ Support/multipassd/vault/instances/maquina-virtual/ubuntu-20.04-server-cloudimg-amd64.img"
+```
+### - Change size of RAM and CPUS
+#### stop multipassd
+```
+sudo launchctl unload /Library/LaunchDaemons/com.canonical.multipassd.plist
+```
+#### edit multipassd-vm-instances.json (convert Bytes to GB)
+```
+sudo nano /var/root/Library/Application\ Support/multipassd/multipassd-vm-instances.json
+```
+#### start multipassd again
+```
+sudo launchctl load /Library/LaunchDaemons/com.canonical.multipassd.plist
+```
