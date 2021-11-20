@@ -29,7 +29,7 @@ sudo apt install python3-pip
 ```
 ### 5. Install python packages
 ```
-pip install notebook pymongo pandas folium numba shapely geopy pyproj
+pip install notebook pymongo pandas folium numba shapely geopy pyproj matplotlib
 ```
 ### 6. Include in PATH installed packages.
 ```
