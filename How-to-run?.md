@@ -61,7 +61,7 @@ mongosh
 ### 10. [Install Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
 - [Stop using sudo in docker](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
 ### 11. Run OSRM server
-#### [First download data](Download http://download.geofabrik.de/)
+#### [First download data](http://download.geofabrik.de/)
 ##### Example for berlin
 ```
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
